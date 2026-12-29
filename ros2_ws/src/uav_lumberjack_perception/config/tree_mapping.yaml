@@ -17,6 +17,6 @@ tree_semantic_mapper:
     max_sensor_time_delta_sec: 0.35
     min_local_texture_std: 8.0
     show_candidates: true
-    mesh_file: /home/ashuang/UAV_lumberjack/sim/rviz_assets/forest_tree_broadleaf_04/forest_tree_broadleaf_04.dae
+    mesh_file: ~/UAV_lumberjack/sim/rviz_assets/forest_tree_broadleaf_04/forest_tree_broadleaf_04.dae
     marker_topic: /perception/obstacle_trees/markers
     candidate_topic: /perception/obstacle_trees/candidates

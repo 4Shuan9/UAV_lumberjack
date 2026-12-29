@@ -35,6 +35,7 @@
 cd ~/UAV_lumberjack/ros2_ws
 
 source /opt/ros/humble/setup.bash
+source ~/ros2_ws/install/setup.bash
 colcon build --symlink-install
 source install/setup.bash
 ```
@@ -47,10 +48,14 @@ source install/setup.bash
 cd ~/UAV_lumberjack/ros2_ws
 
 source /opt/ros/humble/setup.bash
-source ~/ws_ros2/install/setup.bash
+source ~/ros2_ws/install/setup.bash
 source install/setup.bash
 
+# Validation world
 ros2 launch uav_lumberjack_control uav_lumberjack_validation.launch.py
+
+# Or agriculture world
+ros2 launch uav_lumberjack_control uav_lumberjack_agriculture.launch.py
 ```
 
 ---
@@ -61,7 +66,7 @@ ros2 launch uav_lumberjack_control uav_lumberjack_validation.launch.py
 cd ~/UAV_lumberjack/ros2_ws
 
 source /opt/ros/humble/setup.bash
-source ~/ws_ros2/install/setup.bash
+source ~/ros2_ws/install/setup.bash
 source install/setup.bash
 
 ros2 run uav_lumberjack_control arm_controller
@@ -75,10 +80,13 @@ ros2 run uav_lumberjack_control arm_controller
 cd ~/UAV_lumberjack/ros2_ws
 
 source /opt/ros/humble/setup.bash
-source ~/ws_ros2/install/setup.bash
+source ~/ros2_ws/install/setup.bash
 source install/setup.bash
 
 ros2 launch uav_lumberjack_perception perception.launch.py
+
+# Optional: enable background obstacle tree mapping
+ros2 launch uav_lumberjack_perception perception.launch.py tree_mapping:=true
 ```
 
 ---
@@ -89,7 +97,7 @@ ros2 launch uav_lumberjack_perception perception.launch.py
 cd ~/UAV_lumberjack/ros2_ws
 
 source /opt/ros/humble/setup.bash
-source ~/ws_ros2/install/setup.bash
+source ~/ros2_ws/install/setup.bash
 source install/setup.bash
 
 rviz2 -d ~/UAV_lumberjack/sim/default.rviz \
@@ -104,7 +112,7 @@ rviz2 -d ~/UAV_lumberjack/sim/default.rviz \
 cd ~/UAV_lumberjack/ros2_ws
 
 source /opt/ros/humble/setup.bash
-source ~/ws_ros2/install/setup.bash
+source ~/ros2_ws/install/setup.bash
 source install/setup.bash
 
 ros2 run uav_lumberjack_control offboard_cutting_demo \

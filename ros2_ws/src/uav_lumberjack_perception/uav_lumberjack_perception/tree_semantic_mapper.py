@@ -101,7 +101,7 @@ class TreeSemanticMapper(Node):
         self.max_pending_drift=float(p('max_pending_xy_drift_m'))
         self.max_delta=float(p('max_sensor_time_delta_sec'))
         self.show_candidates=bool(p('show_candidates'))
-        self.mesh=Path(str(p('mesh_file')))
+        self.mesh=Path(str(p('mesh_file'))).expanduser().resolve()
         if not self.mesh.is_file():
             raise RuntimeError('Tree DAE missing: '+str(self.mesh))
         self.odoms=deque(maxlen=200)
