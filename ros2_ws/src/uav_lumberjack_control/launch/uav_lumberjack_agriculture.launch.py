@@ -1,4 +1,5 @@
 import os
+import tempfile
 
 from launch import LaunchDescription
 from launch.actions import (
@@ -110,15 +111,36 @@ def launch_setup(context, *args, **kwargs):
     # Gazebo
     # ============================================================
 
+    gazebo_cmd = [
+        'gz',
+        'sim',
+        '-v',
+        '4',
+        '-r',
+    ]
+
+    gui_template = os.path.join(sim_root, 'worlds', 'gui.config')
+    if os.path.isfile(gui_template):
+        with open(gui_template, 'r', encoding='utf-8') as f:
+            gui_text = f.read()
+        gui_text = (
+            gui_text
+            .replace('@WIDTH@', '920')
+            .replace('@HEIGHT@', '845')
+            .replace('@CAMERA@', '-42.5 10.5 3.5 0 0.35 0.65')
+        )
+        gui_config_file = os.path.join(
+            tempfile.gettempdir(),
+            'uav_lumberjack_agriculture_gui.config'
+        )
+        with open(gui_config_file, 'w', encoding='utf-8') as f:
+            f.write(gui_text)
+        gazebo_cmd.extend(['--gui-config', gui_config_file])
+
+    gazebo_cmd.append(world_file)
+
     gazebo = ExecuteProcess(
-        cmd=[
-            'gz',
-            'sim',
-            '-v',
-            '4',
-            '-r',
-            world_file
-        ],
+        cmd=gazebo_cmd,
         cwd=sim_root,
         additional_env={
             'GZ_SIM_RESOURCE_PATH': gz_resource_path
